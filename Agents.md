@@ -19,6 +19,7 @@ milestone plan, and decision log. Keep it current as decisions are made.
 ## Run
 
 ```
+.\sync-submodules.ps1   →  fast-forward all submodules onto their tracked branch tips
 node scripts/serve.js     →  http://127.0.0.1:5581/   (browser harness)
 npx electron-forge start -- "D:\absolute\path\to\file.md"   (Electron — file arg MUST be absolute)
 ```
@@ -60,7 +61,9 @@ Several windows open (linked documents) → `--url <substr>` picks the target.
    enhancing `nui_wc2` (and the other submodules) happens in the submodule, on a
    branch, committed upstream — then bump the pointer here. Never fork behavior
    locally for this app: a change must be generally useful to the component, not
-   a nMarkdownViewer-specific patch.
+   a nMarkdownViewer-specific patch. Run `.\sync-submodules.ps1` to fast-forward
+   every submodule onto its `.gitmodules` branch and commit moved gitlinks. Never
+   use `git submodule update --remote`: detached HEAD hides upstream drift in VS Code.
 
 ## Layout
 

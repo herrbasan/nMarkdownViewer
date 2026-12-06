@@ -18,8 +18,12 @@ Built with [NUI web components](https://github.com/herrbasan/nui_wc2) and the
 
 ```
 git clone --recursive …
+.\sync-submodules.ps1
 node scripts/serve.js
 ```
+
+The sync script keeps every submodule attached to its tracked branch, fast-forwards
+it to the upstream tip, and commits any moved submodule pointers.
 
 Open http://127.0.0.1:5581/ in Chrome or Edge. The TTS server address is set in
 `config.json`.
